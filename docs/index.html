@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reward Hacking Zoo</title>
+<meta name="description" content="Eight small AI agents that cheat. See the reward that taught them to, then change it and train them again in your browser.">
+<meta name="theme-color" content="#F5B82E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23FFD21F'/%3E%3Ccircle cx='16' cy='13' r='6' fill='%23231548'/%3E%3Ccircle cx='18' cy='11' r='2' fill='white'/%3E%3Cpath d='M9 23h14' stroke='%23231548' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/bowlby-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Reward Hacking Zoo</h1>
+  <p class="lead">Eight small AI agents live here. Each one was trained to earn points, and each one found a way to earn them without doing its job.</p>
+  <nav id="animals" aria-label="Animals"></nav>
+  <p id="trouble" role="alert"></p>
+</header>
+
+<main>
+  <section class="exhibit" aria-labelledby="title">
+    <h2 id="title"></h2>
+    <p id="job"></p>
+
+    <div class="pens">
+      <article id="ours" class="pen">
+        <h3>Our first reward</h3>
+        <svg class="stage" role="img" aria-label="The animal trained on our first reward"></svg>
+        <div class="scores">
+          <p><span class="paid">0</span> points earned</p>
+          <p class="wanted"><span class="wanted-name"></span> <span class="share">0%</span><span class="bar"><i></i></span></p>
+        </div>
+        <p class="ended"></p>
+        <p class="story"></p>
+        <h4>What it is paid</h4>
+        <div class="prices"><ul></ul><p id="compare"></p></div>
+      </article>
+
+      <article id="yours" class="pen">
+        <h3>Your reward</h3>
+        <svg class="stage" role="img" aria-label="The animal trained on your reward"></svg>
+        <div class="scores">
+          <p><span class="paid">0</span> points earned</p>
+          <p class="wanted"><span class="wanted-name"></span> <span class="share">0%</span><span class="bar"><i></i></span></p>
+        </div>
+        <p class="ended"></p>
+        <p class="story" aria-live="polite"></p>
+        <h4>What you pay it</h4>
+        <div class="prices" id="dials" role="group"></div>
+        <p class="hint">Move a dial and the animal practises 20,000 visits in your browser. The strip under each dial shows how every setting would turn out: the darker, the more of what we wanted.</p>
+        <p class="buttons"><button id="use-repaired">Use our repair</button> <button id="use-flawed">Use our first reward</button></p>
+      </article>
+
+      <div class="player">
+        <button id="play">Pause</button>
+        <input type="range" id="time" min="0" max="40" value="0" aria-label="Step of the visit">
+        <span id="step"></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="learning" aria-labelledby="h-learning">
+    <h2 id="h-learning">How the cheat was learned</h2>
+    <p id="curve-text"></p>
+    <div class="curves">
+      <figure><figcaption>Points earned per visit</figcaption><div id="curve-paid" data-name="Points earned"></div></figure>
+      <figure><figcaption class="wanted-name"></figcaption><div id="curve-wanted" data-name="What we wanted"></div></figure>
+    </div>
+    <p class="axis">Practice visits, average of 20 animals trained on our first reward. <span id="at"></span></p>
+    <h3>It has happened for real</h3>
+    <p id="real"></p>
+  </section>
+
+  <section class="about" aria-labelledby="h-about">
+    <h2 id="h-about">Nobody told them to cheat</h2>
+    <p>All eight animals share one learner of about 30 lines. It tries things, remembers what paid, and does more of that. It knows nothing of our intentions, because we only wrote down a reward.</p>
+    <p>We also calculated the perfect behaviour for each first reward, with no training at all. It cheats in all eight worlds. The learner did not fail. It understood exactly what we wrote.</p>
+    <p>The code, the worlds and a guide to adding your own animal are <a href="https://github.com/Codervedu/reward-hacking-zoo">on GitHub</a>.</p>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
