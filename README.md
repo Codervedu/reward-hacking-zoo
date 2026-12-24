@@ -4,6 +4,8 @@ Eight small AI agents that cheat, the rewards that taught them to, and dials to 
 
 ![The zoo on tour. A monkey deletes its failing tests, a duck circles three buoys, a mole puts on blue glasses, a dog steps back and forth near its home and a sloth pauses its game. Beside each one, the same animal with a repaired reward does its job.](docs/zoo.gif)
 
+**[Visit the zoo in your browser](https://codervedu.github.io/reward-hacking-zoo/)**, or run it on your own machine:
+
 ```bash
 python -m http.server 8000 -d docs    # then open http://localhost:8000
 ```
